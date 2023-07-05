@@ -24,22 +24,14 @@ namespace RestaurantProj.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Role>>> GetRoles()
         {
-          if (_context.Roles == null)
-          {
-              return NotFound();
-          }
-            return await _context.Roles.ToListAsync();
+            return await _context.Roles.Include(r => r.Users).ToListAsync();
         }
 
         // GET: api/Roles/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Role>> GetRole(int id)
         {
-          if (_context.Roles == null)
-          {
-              return NotFound();
-          }
-            var role = await _context.Roles.FindAsync(id);
+            var role = await _context.Roles.Include(r => r.Users).FirstOrDefaultAsync(r => r.RoleId == id);
 
             if (role == null)
             {
@@ -48,6 +40,10 @@ namespace RestaurantProj.Controllers
 
             return role;
         }
+
+
+
+
 
         // PUT: api/Roles/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
