@@ -6,5 +6,7 @@ public class Product
     public string Name { get; set; } = string.Empty;
     public decimal Price { get; set; }
     public int ProductGroupId { get; set; }
-    public ProductGroup ProductGroup { get; set; } = new ProductGroup();
+   
+    
+    //public ProductGroup ProductGroup { get; set; } = new ProductGroup();
 }
