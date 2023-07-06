@@ -21,11 +21,20 @@ namespace RestaurantProj.Controllers
             _context = context;
         }
 
-        // GET: api/ProductGroups
+        // GET: api/Roles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProductGroup>>> GetProductGroups()
+        public async Task<ActionResult<IEnumerable<RoleDto>>> GetRoles()
         {
-            return await _context.ProductGroups.Include(P => P.Products).ToListAsync();
+            var productgroups = await _context.Roles.ToListAsync();
+
+            // Map the Role entities to RoleDto objects
+            var productgroupDto = productgroups.Select(product => new RoleDto
+            {
+                RoleId = product.RoleId,
+                Name = product.Name
+            }).ToList();
+
+            return Ok(productgroupDto);
         }
 
         // GET: api/ProductGroups/5

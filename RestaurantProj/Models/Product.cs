@@ -10,3 +10,4 @@ public class Product
     
     //public ProductGroup ProductGroup { get; set; } = new ProductGroup();
 }
+
