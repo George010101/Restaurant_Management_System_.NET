@@ -23,9 +23,18 @@ namespace RestaurantProj.Controllers
 
         // GET: api/Roles
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Role>>> GetRoles()
+        public async Task<ActionResult<IEnumerable<RoleDto>>> GetRoles()
         {
-            return await _context.Roles.ToListAsync();
+            var roles = await _context.Roles.ToListAsync();
+
+            // Map the Role entities to RoleDto objects
+            var roleDtos = roles.Select(role => new RoleDto
+            {
+                RoleId = role.RoleId,
+                Name = role.Name
+            }).ToList();
+
+            return Ok(roleDtos);
         }
 
         // GET: api/Roles/5
@@ -41,8 +50,6 @@ namespace RestaurantProj.Controllers
 
             return role;
         }
-
-
 
 
 
