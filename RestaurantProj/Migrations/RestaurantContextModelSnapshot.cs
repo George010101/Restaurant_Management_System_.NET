@@ -26,6 +26,12 @@ namespace RestaurantProj.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("OrderStatus")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TableNumber")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("OrderId");
 
                     b.ToTable("Orders");

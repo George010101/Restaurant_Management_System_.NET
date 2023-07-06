@@ -32,7 +32,9 @@ namespace RestaurantProj.Controllers
             var orderDtos = orders.Select(order => new OrderDto
             {
                 OrderId = order.OrderId,
-                OrderDate = order.OrderDate
+                OrderDate = order.OrderDate,
+                OrderStatus = order.OrderStatus,
+                TableNumber = order.TableNumber
             }).ToList();
 
             return Ok(orderDtos);
