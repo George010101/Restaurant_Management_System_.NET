@@ -9,6 +9,16 @@ namespace RestaurantProj.Models
         public DateTime OrderDate { get; set; }
         public List<OrderDetail> OrderDetails { get; set; } = new();
     }
+
+    public class OrderDto
+    {
+
+        public int OrderId { get; set;}
+        public DateTime OrderDate { get; set; }
+    }
+
+
+
 }
 
 

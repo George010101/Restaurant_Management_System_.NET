@@ -22,14 +22,22 @@ namespace RestaurantProj.Controllers
 
         // GET: api/Orders
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Order>>> GetOrders()
+        public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrders()
         {
             var orders = await _context.Orders
                 .Include(o => o.OrderDetails)
                 .ToListAsync();
 
-            return Ok(orders);
+            // Map the Order entities to OrderDto objects
+            var orderDtos = orders.Select(order => new OrderDto
+            {
+                OrderId = order.OrderId,
+                OrderDate = order.OrderDate
+            }).ToList();
+
+            return Ok(orderDtos);
         }
+
 
         // GET: api/Orders/5
         [HttpGet("{id}")]
