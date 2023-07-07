@@ -12,9 +12,12 @@ namespace RestaurantProj.Models
     {
         public int OrderId { get; set; }
         public DateTime OrderDate { get; set; }
-        public int TableNumber { get; set; }
         public OrderStatus OrderStatus { get; set; }  // Added OrderStatus property
         public List<OrderDetail> OrderDetails { get; set; } = new();
+
+        public int TableId { get; set; }
+
+        //public Table? Table { get; set; }S
     }
 
 
@@ -24,7 +27,7 @@ namespace RestaurantProj.Models
         public int OrderId { get; set;}
         public DateTime OrderDate { get; set; }
         public OrderStatus OrderStatus { get; set; }  // Added OrderStatus property
-        public int TableNumber { get; set; }
+        public int TableId { get; set; }
     }
 
 

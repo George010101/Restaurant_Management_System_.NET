@@ -29,7 +29,7 @@ namespace RestaurantProj.Migrations
                     b.Property<int>("OrderStatus")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("TableNumber")
+                    b.Property<int>("TableId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("OrderId");
@@ -46,8 +46,8 @@ namespace RestaurantProj.Migrations
                     b.Property<int?>("OrderId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Price")
-                        .HasColumnType("INTEGER");
+                    b.Property<decimal>("Price")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("INTEGER");

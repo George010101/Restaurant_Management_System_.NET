@@ -11,8 +11,8 @@ using RestaurantProj.Models;
 namespace RestaurantProj.Migrations
 {
     [DbContext(typeof(RestaurantContext))]
-    [Migration("20230704123057_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20230707085909_initialCreate")]
+    partial class initialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -29,12 +29,13 @@ namespace RestaurantProj.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("UserId")
+                    b.Property<int>("OrderStatus")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TableId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("OrderId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Orders");
                 });
@@ -45,8 +46,11 @@ namespace RestaurantProj.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("OrderId")
+                    b.Property<int?>("OrderId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("INTEGER");
@@ -57,8 +61,6 @@ namespace RestaurantProj.Migrations
                     b.HasKey("OrderDetailId");
 
                     b.HasIndex("OrderId");
-
-                    b.HasIndex("ProductId");
 
                     b.ToTable("OrderDetails");
                 });
@@ -91,10 +93,6 @@ namespace RestaurantProj.Migrations
                     b.Property<int>("ProductGroupId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -167,56 +165,29 @@ namespace RestaurantProj.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("RestaurantProj.Models.Order", b =>
-                {
-                    b.HasOne("RestaurantProj.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("RestaurantProj.Models.OrderDetail", b =>
                 {
-                    b.HasOne("RestaurantProj.Models.Order", "Order")
+                    b.HasOne("RestaurantProj.Models.Order", null)
                         .WithMany("OrderDetails")
-                        .HasForeignKey("OrderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("RestaurantProj.Models.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Order");
-
-                    b.Navigation("Product");
+                        .HasForeignKey("OrderId");
                 });
 
             modelBuilder.Entity("RestaurantProj.Models.Product", b =>
                 {
-                    b.HasOne("RestaurantProj.Models.ProductGroup", "ProductGroup")
+                    b.HasOne("RestaurantProj.Models.ProductGroup", null)
                         .WithMany("Products")
                         .HasForeignKey("ProductGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("ProductGroup");
                 });
 
             modelBuilder.Entity("RestaurantProj.Models.User", b =>
                 {
-                    b.HasOne("RestaurantProj.Models.Role", "Role")
+                    b.HasOne("RestaurantProj.Models.Role", null)
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("RestaurantProj.Models.Order", b =>

@@ -34,7 +34,7 @@ namespace RestaurantProj.Controllers
                 OrderId = order.OrderId,
                 OrderDate = order.OrderDate,
                 OrderStatus = order.OrderStatus,
-                TableNumber = order.TableNumber
+                TableId = order.TableId
             }).ToList();
 
             return Ok(orderDtos);
