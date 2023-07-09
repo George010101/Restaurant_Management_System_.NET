@@ -1,3 +1,8 @@
+//using DependencyInjectionSample.Interfaces;
+//using DependencyInjectionSample.Services;
+//using DependencyInjectionSample.Data;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RestaurantProj.Models;
 var builder = WebApplication.CreateBuilder(args);
@@ -10,7 +15,12 @@ builder.Services.AddDbContext<RestaurantContext>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddIdentityCore<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddEntityFrameworkStores<RestaurantContext>();
+builder.Services.AddRazorPages();
+
 var app = builder.Build();
+
 
 
 // Configure the HTTP request pipeline.
@@ -27,3 +37,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+

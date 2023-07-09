@@ -22,7 +22,7 @@ namespace RestaurantProj.Controllers
 
         // GET: api/Users
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<User>>> GetUsers()
+        public async Task<ActionResult<IEnumerable<UserInfo>>> GetUsers()
         {
           if (_context.Users == null)
           {
@@ -33,7 +33,7 @@ namespace RestaurantProj.Controllers
 
         // GET: api/Users/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<User>> GetUser(int id)
+        public async Task<ActionResult<UserInfo>> GetUser(int id)
         {
           if (_context.Users == null)
           {
@@ -52,9 +52,9 @@ namespace RestaurantProj.Controllers
         // PUT: api/Users/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutUser(int id, User user)
+        public async Task<IActionResult> PutUser(int id, UserInfo user)
         {
-            if (id != user.UserId)
+            if (id != user.UserInfoId)
             {
                 return BadRequest();
             }
@@ -83,7 +83,7 @@ namespace RestaurantProj.Controllers
         // POST: api/Users
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<User>> PostUser(User user)
+        public async Task<ActionResult<UserInfo>> PostUser(UserInfo user)
         {
           if (_context.Users == null)
           {
@@ -92,7 +92,7 @@ namespace RestaurantProj.Controllers
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetUser", new { id = user.UserId }, user);
+            return CreatedAtAction("GetUser", new { id = user.UserInfoId }, user);
         }
 
         // DELETE: api/Users/5
@@ -117,7 +117,7 @@ namespace RestaurantProj.Controllers
 
         private bool UserExists(int id)
         {
-            return (_context.Users?.Any(e => e.UserId == id)).GetValueOrDefault();
+            return (_context.Users?.Any(e => e.UserInfoId == id)).GetValueOrDefault();
         }
     }
 }
