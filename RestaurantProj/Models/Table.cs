@@ -3,6 +3,6 @@
 public class Table
 {
     public int TableId { get; set; }
-    public string Floor { get; set; } = string.Empty;
-    public string Seats { get; set; } = string.Empty;
+    public int Floor { get; set; } = 0;
+    public int Seats { get; set; } = 1;
 }

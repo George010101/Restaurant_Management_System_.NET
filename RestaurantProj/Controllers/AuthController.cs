@@ -6,11 +6,11 @@ namespace RestaurantProj.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class OutController : ControllerBase
+    public class AuthController : ControllerBase
     {
         private readonly UserManager<IdentityUser> _userManager;
 
-        public OutController(
+        public AuthController(
             UserManager<IdentityUser> userManager
         )
         {
@@ -19,7 +19,7 @@ namespace RestaurantProj.Controllers
 
         // GET: api/Users/username
         [HttpGet("{username}")]
-        public async Task<ActionResult<Out>> GetUser(string username)
+        public async Task<ActionResult<Auth>> GetUser(string username)
         {
             IdentityUser user = await _userManager.FindByNameAsync(username);
 
@@ -28,7 +28,7 @@ namespace RestaurantProj.Controllers
                 return NotFound();
             }
 
-            return new Out
+            return new Auth
             {
                 UserName = user.UserName,
                 Email = user.Email
@@ -36,7 +36,7 @@ namespace RestaurantProj.Controllers
         }
         // POST: api/Users
         [HttpPost]
-        public async Task<ActionResult<Out>> Login(Out user)
+        public async Task<ActionResult<Auth>> Login(Auth user)
         {
             if (!ModelState.IsValid)
             {

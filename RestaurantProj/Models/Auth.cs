@@ -2,7 +2,7 @@
 
 namespace RestaurantProj.Controllers;
 
-public class Out
+public class Auth
 {
     [Required]
     public string UserName { get; set; } = string.Empty;
