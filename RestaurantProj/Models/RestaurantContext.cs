@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 public class RestaurantContext : IdentityUserContext<IdentityUser>
 {
-    public DbSet<UserInfo> Users { get; set; }
+    public DbSet<UserInfo> UsersInfo { get; set; } 
     public DbSet<Role> Roles { get; set; }
     public DbSet<Order> Orders { get; set; }
     public DbSet<OrderDetail> OrderDetails { get; set; }

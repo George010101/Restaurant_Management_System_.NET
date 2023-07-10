@@ -24,22 +24,22 @@ namespace RestaurantProj.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UserInfo>>> GetUsers()
         {
-          if (_context.Users == null)
+          if (_context.UsersInfo == null)
           {
               return NotFound();
           }
-            return await _context.Users.ToListAsync();
+            return await _context.UsersInfo.ToListAsync();
         }
 
-        // GET: api/Users/5
+        // GET: api/UsersInfo/5
         [HttpGet("{id}")]
         public async Task<ActionResult<UserInfo>> GetUser(int id)
         {
-          if (_context.Users == null)
+          if (_context.UsersInfo == null)
           {
               return NotFound();
           }
-            var user = await _context.Users.FindAsync(id);
+            var user = await _context.UsersInfo.FindAsync(id);
 
             if (user == null)
             {
@@ -54,7 +54,7 @@ namespace RestaurantProj.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutUser(int id, UserInfo user)
         {
-            if (id != user.Id)
+            if (id != user.UserInfoId)
             {
                 return BadRequest();
             }
@@ -80,36 +80,36 @@ namespace RestaurantProj.Controllers
             return NoContent();
         }
 
-        // POST: api/Users
+        // POST: api/UsersInfo
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<UserInfo>> PostUser(UserInfo user)
         {
-          if (_context.Users == null)
+          if (_context.UsersInfo == null)
           {
-              return Problem("Entity set 'RestaurantContext.Users'  is null.");
+              return Problem("Entity set 'RestaurantContext.UsersInfo'  is null.");
           }
-            _context.Users.Add(user);
+            _context.UsersInfo.Add(user);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetUser", new { id = user.Id }, user);
+            return CreatedAtAction("GetUser", new { id = user.UserInfoId }, user);
         }
 
-        // DELETE: api/Users/5
+        // DELETE: api/UsersInfo/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteUser(int id)
         {
-            if (_context.Users == null)
+            if (_context.UsersInfo == null)
             {
                 return NotFound();
             }
-            var user = await _context.Users.FindAsync(id);
+            var user = await _context.UsersInfo.FindAsync(id);
             if (user == null)
             {
                 return NotFound();
             }
 
-            _context.Users.Remove(user);
+            _context.UsersInfo.Remove(user);
             await _context.SaveChangesAsync();
 
             return NoContent();
@@ -117,7 +117,7 @@ namespace RestaurantProj.Controllers
 
         private bool UserExists(int id)
         {
-            return (_context.Users?.Any(e => e.Id == id)).GetValueOrDefault();
+            return (_context.UsersInfo?.Any(e => e.UserInfoId == id)).GetValueOrDefault();
         }
     }
 }

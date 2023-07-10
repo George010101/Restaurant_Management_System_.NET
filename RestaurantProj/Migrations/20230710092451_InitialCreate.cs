@@ -83,8 +83,8 @@ namespace RestaurantProj.Migrations
                 {
                     TableId = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    Floor = table.Column<int>(type: "INTEGER", nullable: false),
-                    Seats = table.Column<int>(type: "INTEGER", nullable: false)
+                    Floor = table.Column<string>(type: "TEXT", nullable: false),
+                    Seats = table.Column<string>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -156,7 +156,7 @@ namespace RestaurantProj.Migrations
                 name: "OrderDetails",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                    OrderDetailId = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     ProductId = table.Column<int>(type: "INTEGER", nullable: false),
                     Quantity = table.Column<int>(type: "INTEGER", nullable: false),
@@ -165,12 +165,12 @@ namespace RestaurantProj.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_OrderDetails", x => x.Id);
+                    table.PrimaryKey("PK_OrderDetails", x => x.OrderDetailId);
                     table.ForeignKey(
-                        name: "FK_OrderDetails_Orders_Id",
-                        column: x => x.Id,
+                        name: "FK_OrderDetails_Orders_OrderId",
+                        column: x => x.OrderId,
                         principalTable: "Orders",
-                        principalColumn: "Id");
+                        principalColumn: "OrderId");
                 });
 
             migrationBuilder.CreateTable(
@@ -195,10 +195,10 @@ namespace RestaurantProj.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Users",
+                name: "UsersInfo",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                    UserInfoId = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     Name = table.Column<string>(type: "TEXT", nullable: false),
                     Email = table.Column<string>(type: "TEXT", nullable: false),
@@ -207,9 +207,9 @@ namespace RestaurantProj.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Users", x => x.Id);
+                    table.PrimaryKey("PK_UsersInfo", x => x.UserInfoId);
                     table.ForeignKey(
-                        name: "FK_Users_Roles_RoleId",
+                        name: "FK_UsersInfo_Roles_RoleId",
                         column: x => x.RoleId,
                         principalTable: "Roles",
                         principalColumn: "RoleId",
@@ -238,9 +238,9 @@ namespace RestaurantProj.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_OrderDetails_Id",
+                name: "IX_OrderDetails_OrderId",
                 table: "OrderDetails",
-                column: "Id");
+                column: "OrderId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Products_ProductGroupId",
@@ -248,8 +248,8 @@ namespace RestaurantProj.Migrations
                 column: "ProductGroupId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Users_RoleId",
-                table: "Users",
+                name: "IX_UsersInfo_RoleId",
+                table: "UsersInfo",
                 column: "RoleId");
         }
 
@@ -275,7 +275,7 @@ namespace RestaurantProj.Migrations
                 name: "Tables");
 
             migrationBuilder.DropTable(
-                name: "Users");
+                name: "UsersInfo");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");

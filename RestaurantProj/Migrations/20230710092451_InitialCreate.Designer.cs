@@ -11,7 +11,7 @@ using RestaurantProj.Models;
 namespace RestaurantProj.Migrations
 {
     [DbContext(typeof(RestaurantContext))]
-    [Migration("20230710075639_Initial-Create")]
+    [Migration("20230710092451_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -150,7 +150,7 @@ namespace RestaurantProj.Migrations
 
             modelBuilder.Entity("RestaurantProj.Models.Order", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("OrderId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
@@ -163,18 +163,18 @@ namespace RestaurantProj.Migrations
                     b.Property<int>("TableId")
                         .HasColumnType("INTEGER");
 
-                    b.HasKey("Id");
+                    b.HasKey("OrderId");
 
                     b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("RestaurantProj.Models.OrderDetail", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("OrderDetailId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("Id")
+                    b.Property<int?>("OrderId")
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("Price")
@@ -186,9 +186,9 @@ namespace RestaurantProj.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("INTEGER");
 
-                    b.HasKey("Id");
+                    b.HasKey("OrderDetailId");
 
-                    b.HasIndex("Id");
+                    b.HasIndex("OrderId");
 
                     b.ToTable("OrderDetails");
                 });
@@ -252,11 +252,13 @@ namespace RestaurantProj.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Floor")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Floor")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
-                    b.Property<int>("Seats")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Seats")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.HasKey("TableId");
 
@@ -265,7 +267,7 @@ namespace RestaurantProj.Migrations
 
             modelBuilder.Entity("RestaurantProj.Models.UserInfo", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("UserInfoId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
@@ -284,11 +286,11 @@ namespace RestaurantProj.Migrations
                     b.Property<int>("RoleId")
                         .HasColumnType("INTEGER");
 
-                    b.HasKey("Id");
+                    b.HasKey("UserInfoId");
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("Users");
+                    b.ToTable("UsersInfo");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -322,7 +324,7 @@ namespace RestaurantProj.Migrations
                 {
                     b.HasOne("RestaurantProj.Models.Order", null)
                         .WithMany("OrderDetails")
-                        .HasForeignKey("Id");
+                        .HasForeignKey("OrderId");
                 });
 
             modelBuilder.Entity("RestaurantProj.Models.Product", b =>
