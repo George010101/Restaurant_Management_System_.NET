@@ -2,8 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using RestaurantProj.Models;
-using NuGet.Protocol.Plugins;
-//using Auth0.ManagementApi.Models.Rules; //adds LoginRequest
+using System.ComponentModel.DataAnnotations;
 
 namespace RestaurantProj.Controllers
 {
@@ -13,16 +12,14 @@ namespace RestaurantProj.Controllers
     {
         private readonly UserManager<IdentityUser> _userManager;
 
-        public AuthController(
-            UserManager<IdentityUser> userManager
-        )
+        public AuthController(UserManager<IdentityUser> userManager)
         {
             _userManager = userManager;
         }
 
-        // GET: api/Users/username
+        // GET: api/Auth/username
         [HttpGet("{username}")]
-        public async Task<ActionResult<Auth>> GetUser(string username)
+        public async Task<ActionResult<UserRegisterDto>> GetUser(string username)
         {
             IdentityUser user = await _userManager.FindByNameAsync(username);
 
@@ -31,37 +28,42 @@ namespace RestaurantProj.Controllers
                 return NotFound();
             }
 
-            return new Auth
+            return new UserRegisterDto
             {
                 UserName = user.UserName,
                 Email = user.Email
             };
         }
-        // POST: api/Users
-        [HttpPost]
-        public async Task<ActionResult<Auth>> Registeration(Auth user)
+
+        // POST: api/Auth/Register
+        [HttpPost("Register")]
+        public async Task<ActionResult<UserRegisterDto>> Register(UserRegisterDto userDto)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var result = await _userManager.CreateAsync(
-                new IdentityUser() { UserName = user.UserName, Email = user.Email },
-                user.Password
-            );
+            var user = new IdentityUser
+            {
+                UserName = userDto.UserName,
+                Email = userDto.Email
+            };
+
+            var result = await _userManager.CreateAsync(user, userDto.Password);
 
             if (!result.Succeeded)
             {
                 return BadRequest(result.Errors);
             }
 
-            user.Password = "";
-            return CreatedAtAction("GetUser", new { username = user.UserName }, user);
+            userDto.Password = "";
+            return CreatedAtAction("GetUser", new { username = user.UserName }, userDto);
         }
-        // POST: api/Users/Login
+
+        // POST: api/Auth/Login
         [HttpPost("Login")]
-        public async Task<ActionResult<string>> Login(Auth model)
+        public async Task<ActionResult<string>> Login(UserLoginDto model)
         {
             if (!ModelState.IsValid)
             {
@@ -74,8 +76,8 @@ namespace RestaurantProj.Controllers
                 return BadRequest("Invalid username or password");
             }
 
-            var result = await _userManager.AddPasswordAsync(user, model.Password);
-            if (!result.Succeeded)
+            var result = await _userManager.CheckPasswordAsync(user, model.Password);
+            if (!result)
             {
                 return BadRequest("Invalid username or password");
             }
@@ -93,7 +95,5 @@ namespace RestaurantProj.Controllers
             var token = "Your generated token for user: " + userName;
             return token;
         }
-
     }
-  
 }
