@@ -3,8 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using RestaurantProj.Models;
 using System.ComponentModel.DataAnnotations;
+
 using System.Linq;
 using Microsoft.AspNetCore.Authorization;
+
 
 namespace RestaurantProj.Controllers
 {
@@ -14,9 +16,11 @@ namespace RestaurantProj.Controllers
     {
         private readonly UserManager<User> _userManager;
 
+
         public AuthController(UserManager<User> userManager)
         {
             _userManager = userManager;
+
         }
 
         // GET: api/Auth/username
@@ -39,19 +43,21 @@ namespace RestaurantProj.Controllers
 
         // POST: api/Auth/Register
         [HttpPost("Register")]
+
         public async Task<ActionResult<User>> Register(UserRegisterDto userDto)
-        {
+           {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
+
 
             var user = new User
             {
                 UserName = userDto.UserName,
                 Email = userDto.Email,
                 Role = UserRole.Admin
-                
+
             };
 
             var result = await _userManager.CreateAsync(user, userDto.Password);
@@ -62,7 +68,11 @@ namespace RestaurantProj.Controllers
             }
 
             userDto.Password = "";
+
             return CreatedAtAction("GetUser", new { username = user.UserName }, user);
+
+            
+
         }
 
         // POST: api/Auth/Login
@@ -101,5 +111,9 @@ namespace RestaurantProj.Controllers
         }
 
 
+
     }
 }
+
+
+
