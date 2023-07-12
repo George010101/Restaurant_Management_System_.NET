@@ -15,9 +15,12 @@ builder.Services.AddDbContext<RestaurantContext>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+
 builder.Services.AddIdentityCore<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<RestaurantContext>();
 builder.Services.AddRazorPages();
+
+//builder.Services.AddAuthentication(SignInManager);
 
 var app = builder.Build();
 
@@ -38,3 +41,4 @@ app.MapControllers();
 
 app.Run();
 
+//UserManager<TUser>

@@ -54,7 +54,7 @@ namespace RestaurantProj.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutUser(int id, UserInfo user)
         {
-            if (id != user.UserInfoId)
+            if (id != user.Id)
             {
                 return BadRequest();
             }
@@ -92,7 +92,7 @@ namespace RestaurantProj.Controllers
             _context.UsersInfo.Add(user);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetUser", new { id = user.UserInfoId }, user);
+            return CreatedAtAction("GetUser", new { id = user.Id }, user);
         }
 
         // DELETE: api/UsersInfo/5
@@ -117,7 +117,7 @@ namespace RestaurantProj.Controllers
 
         private bool UserExists(int id)
         {
-            return (_context.UsersInfo?.Any(e => e.UserInfoId == id)).GetValueOrDefault();
+            return (_context.UsersInfo?.Any(e => e.Id == id)).GetValueOrDefault();
         }
     }
 }

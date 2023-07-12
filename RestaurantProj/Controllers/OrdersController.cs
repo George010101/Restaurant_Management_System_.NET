@@ -31,7 +31,7 @@ namespace RestaurantProj.Controllers
             // Map the Order entities to OrderDto objects
             var orderDtos = orders.Select(order => new OrderDto
             {
-                OrderId = order.OrderId,
+                Id = order.Id,
                 OrderDate = order.OrderDate,
                 OrderStatus = order.OrderStatus,
                 TableId = order.TableId
@@ -47,7 +47,7 @@ namespace RestaurantProj.Controllers
         {
             var order = await _context.Orders
                 .Include(o => o.OrderDetails)
-                .FirstOrDefaultAsync(o => o.OrderId == id);
+                .FirstOrDefaultAsync(o => o.Id == id);
 
             if (order == null)
             {
@@ -64,14 +64,14 @@ namespace RestaurantProj.Controllers
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetOrder), new { id = order.OrderId }, order);
+            return CreatedAtAction(nameof(GetOrder), new { id = order.Id }, order);
         }
 
         // PUT: api/Orders/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutOrder(int id, Order order)
         {
-            if (id != order.OrderId)
+            if (id != order.Id)
             {
                 return BadRequest();
             }
@@ -115,7 +115,7 @@ namespace RestaurantProj.Controllers
 
         private bool OrderExists(int id)
         {
-            return _context.Orders.Any(e => e.OrderId == id);
+            return _context.Orders.Any(e => e.Id == id);
         }
     }
 }

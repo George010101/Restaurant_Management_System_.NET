@@ -1,15 +1,15 @@
 ﻿namespace RestaurantProj.Models;
-public class ProductGroup
+public class ProductGroup  : BaseEntity
 {
-    public int ProductGroupId { get; set; }
+    //public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
   
     public List<Product> Products { get; } = new();
 }
 
-public class ProductGroupDto
+public class ProductGroupDto : BaseEntity
 {
-    public int ProductGroupId { get; set; }
+    //public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
 }
 

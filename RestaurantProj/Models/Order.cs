@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RestaurantProj.Models
 {
@@ -8,25 +9,24 @@ namespace RestaurantProj.Models
         PREPARING = 1,
         READY = 2,
         SERVED = 3
-    }public class Order
+    }public class Order: BaseEntity
     {
-        public int OrderId { get; set; }
         public DateTime OrderDate { get; set; }
         public OrderStatus OrderStatus { get; set; }  // Added OrderStatus property
         public List<OrderDetail> OrderDetails { get; set; } = new();
-
+        //test
+        [ForeignKey("Table")]
         public int TableId { get; set; }
-
-        //public Table? Table { get; set; }S
+        public Table? Table { get; set; }
     }
 
 
-    public class OrderDto
+    public class OrderDto : BaseEntity
     {
-
-        public int OrderId { get; set;}
+        //public int OrderId { get; set;}
         public DateTime OrderDate { get; set; }
         public OrderStatus OrderStatus { get; set; }  // Added OrderStatus property
+        
         public int TableId { get; set; }
     }
 

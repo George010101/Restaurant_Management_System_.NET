@@ -30,7 +30,7 @@ namespace RestaurantProj.Controllers
             // Map the Role entities to RoleDto objects
             var roleDtos = roles.Select(role => new RoleDto
             {
-                RoleId = role.RoleId,
+                Id = role.Id,
                 Name = role.Name
             }).ToList();
 
@@ -41,7 +41,7 @@ namespace RestaurantProj.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Role>> GetRole(int id)
         {
-            var role = await _context.Roles.Include(r => r.Users).FirstOrDefaultAsync(r => r.RoleId == id);
+            var role = await _context.Roles.Include(r => r.Users).FirstOrDefaultAsync(r => r.Id == id);
 
             if (role == null)
             {
@@ -58,7 +58,7 @@ namespace RestaurantProj.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutRole(int id, Role role)
         {
-            if (id != role.RoleId)
+            if (id != role.Id)
             {
                 return BadRequest();
             }
@@ -96,7 +96,7 @@ namespace RestaurantProj.Controllers
             _context.Roles.Add(role);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetRole", new { id = role.RoleId }, role);
+            return CreatedAtAction("GetRole", new { id = role.Id }, role);
         }
 
         // DELETE: api/Roles/5
@@ -121,7 +121,7 @@ namespace RestaurantProj.Controllers
 
         private bool RoleExists(int id)
         {
-            return (_context.Roles?.Any(e => e.RoleId == id)).GetValueOrDefault();
+            return (_context.Roles?.Any(e => e.Id == id)).GetValueOrDefault();
         }
     }
 }

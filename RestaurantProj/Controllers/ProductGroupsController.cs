@@ -30,7 +30,7 @@ namespace RestaurantProj.Controllers
             // Map the ProductGroup entities to ProductGroupDto objects
             var productGroupDtos = productGroups.Select(productGroup => new ProductGroupDto
             {
-                ProductGroupId = productGroup.ProductGroupId,
+                Id = productGroup.Id,
                 Name = productGroup.Name
             }).ToList();
 
@@ -41,7 +41,7 @@ namespace RestaurantProj.Controllers
         public async Task<ActionResult<ProductGroup>> GetProductGroup(int id)
         {
           
-            var product = await _context.ProductGroups.Include(P => P.Products).FirstOrDefaultAsync(P => P.ProductGroupId == id);
+            var product = await _context.ProductGroups.Include(P => P.Products).FirstOrDefaultAsync(P => P.Id == id);
 
             if (product == null)
             {
@@ -55,7 +55,7 @@ namespace RestaurantProj.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutProductGroup(int id, ProductGroup productGroup)
         {
-            if (id != productGroup.ProductGroupId)
+            if (id != productGroup.Id)
             {
                 return BadRequest();
             }
@@ -93,7 +93,7 @@ namespace RestaurantProj.Controllers
             _context.ProductGroups.Add(productGroup);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetProductGroup", new { id = productGroup.ProductGroupId }, productGroup);
+            return CreatedAtAction("GetProductGroup", new { id = productGroup.Id }, productGroup);
         }
 
         // DELETE: api/ProductGroups/5
@@ -118,7 +118,7 @@ namespace RestaurantProj.Controllers
 
         private bool ProductGroupExists(int id)
         {
-            return (_context.ProductGroups?.Any(e => e.ProductGroupId == id)).GetValueOrDefault();
+            return (_context.ProductGroups?.Any(e => e.Id == id)).GetValueOrDefault();
         }
     }
 }

@@ -55,7 +55,7 @@ namespace RestaurantProj.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutTable(int id, Table table)
         {
-            if (id != table.TableId)
+            if (id != table.Id)
             {
                 return BadRequest();
             }
@@ -93,7 +93,7 @@ namespace RestaurantProj.Controllers
             _context.Tables.Add(table);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetTable", new { id = table.TableId }, table);
+            return CreatedAtAction("GetTable", new { id = table.Id }, table);
         }
 
         // DELETE: api/Tables/5
@@ -118,7 +118,7 @@ namespace RestaurantProj.Controllers
 
         private bool TableExists(int id)
         {
-            return (_context.Tables?.Any(e => e.TableId == id)).GetValueOrDefault();
+            return (_context.Tables?.Any(e => e.Id == id)).GetValueOrDefault();
         }
     }
 }

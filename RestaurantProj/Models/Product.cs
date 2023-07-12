@@ -1,13 +1,16 @@
-﻿namespace RestaurantProj.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
-public class Product
+namespace RestaurantProj.Models;
+
+public class Product : BaseEntity
 {
-    public int ProductId { get; set; }
     public string Name { get; set; } = string.Empty;
     public decimal Price { get; set; } = 0;
+
+    [ForeignKey("ProductGroup")]
     public int ProductGroupId { get; set; }
-   
-    
-    //public ProductGroup ProductGroup { get; set; } = new ProductGroup();
+
+    //public ProductGroup? ProductGroup { get; set; }
+
 }
 
