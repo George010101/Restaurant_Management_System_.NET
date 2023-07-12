@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RestaurantProj.Models;
@@ -11,13 +13,16 @@ namespace RestaurantProj.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class OrdersController : ControllerBase
     {
         private readonly RestaurantContext _context;
+        private readonly UserManager<User> _userManager;    
 
-        public OrdersController(RestaurantContext context)
+        public OrdersController(RestaurantContext context, UserManager<User> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: api/Orders
@@ -61,6 +66,13 @@ namespace RestaurantProj.Controllers
         [HttpPost]
         public async Task<ActionResult<Order>> PostOrder(Order order)
         {
+            //var cuurentUser = CurrentUser
+
+            //if(!currenUser || currentUser.Role == UserRole.Admin)
+            //{
+            //    return Unauthorized();
+            //}
+
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
 

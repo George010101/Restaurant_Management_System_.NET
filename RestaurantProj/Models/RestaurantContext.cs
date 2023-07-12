@@ -5,16 +5,18 @@ using System.Collections.Generic;
 using System.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using RestaurantProj.Controllers;
 
-public class RestaurantContext : IdentityUserContext<IdentityUser>
+public class RestaurantContext : IdentityUserContext<User>
 {
-    public DbSet<UserInfo> UsersInfo { get; set; } 
-    public DbSet<Role> Roles { get; set; }
+    //public DbSet<User> UsersInfo { get; set; } 
+    
     public DbSet<Order> Orders { get; set; }
     public DbSet<OrderDetail> OrderDetails { get; set; }
     public DbSet<Product> Products { get; set; }
     public DbSet<ProductGroup> ProductGroups { get; set; }
     public DbSet<Table> Tables { get; set; }
+
 
     public string DbPath { get; }
 
