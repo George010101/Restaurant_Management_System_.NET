@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using RestaurantProj.Models;
@@ -114,6 +114,9 @@ namespace RestaurantProj.Controllers
 
     }
 }
+<<<<<<< HEAD
 
 
 
+=======
+>>>>>>> c3fd6113d0050ff1ba87f5ae973d337ee7ac58e2
