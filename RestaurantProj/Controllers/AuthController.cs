@@ -11,11 +11,11 @@ using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 
-
 namespace RestaurantProj.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    
     public class AuthController : ControllerBase
     {
         private readonly UserManager<User> _userManager;
@@ -86,8 +86,7 @@ namespace RestaurantProj.Controllers
         [HttpPost("Login")]
         public async Task<ActionResult<string>> Login(UserLoginDto model)
         {
-
-          
+   
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
@@ -114,6 +113,7 @@ namespace RestaurantProj.Controllers
 
         private string GenerateToken(string userName)
         {
+            //SecretKey
             var secretKey = Encoding.ASCII.GetBytes("exampleKeylsjdlkasjdlajdakldsjaslkdjalksdja"); // 128 bits
 
 

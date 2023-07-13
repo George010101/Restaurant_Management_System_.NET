@@ -2,7 +2,6 @@
 
 namespace RestaurantProj.Models
 {
-
     public enum UserRole
     {
         Admin = 1,
@@ -12,6 +11,6 @@ namespace RestaurantProj.Models
 
     public class User: IdentityUser
     {
-        public UserRole Role { get; set; }
+        public static UserRole Role { get; set; }
     }
 }
