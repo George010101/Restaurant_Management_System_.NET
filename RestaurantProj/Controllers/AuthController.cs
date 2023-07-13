@@ -16,6 +16,7 @@ namespace RestaurantProj.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+
     public class AuthController : ControllerBase
     {
         private readonly UserManager<User> _userManager;
@@ -29,6 +30,8 @@ namespace RestaurantProj.Controllers
 
         // GET: api/Auth/username
         [HttpGet("{username}")]
+        [Authorize]
+
         public async Task<ActionResult<UserRegisterDto>> GetUser(string username)
         {
             User user = await _userManager.FindByNameAsync(username);
