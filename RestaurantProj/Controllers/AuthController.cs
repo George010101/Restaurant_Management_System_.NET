@@ -3,9 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using RestaurantProj.Models;
 using System.ComponentModel.DataAnnotations;
-
+using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.IdentityModel.Tokens;
 
 
 namespace RestaurantProj.Controllers
@@ -74,6 +78,34 @@ namespace RestaurantProj.Controllers
             
 
         }
+        private string GenerateToken(string userName)
+        {
+            var secretKey = new byte[16]; // 128 bits
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(secretKey);
+            }
+
+            var base64SecretKey = Convert.ToBase64String(secretKey);
+
+            var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(base64SecretKey));
+            var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
+            
+            var tokenOptions = new JwtSecurityToken(
+                issuer: "Admin", // Replace with your issuer
+                audience: "Staff", // Replace with your audience
+                claims: new[] { new Claim(ClaimTypes.Name, userName) },
+                expires: DateTime.UtcNow.AddDays(7), // Token expiration time
+                signingCredentials: credentials
+            );
+
+            var token = new JwtSecurityTokenHandler().WriteToken(tokenOptions);
+
+            return token;
+        }
+
+
+
 
         // POST: api/Auth/Login
         [HttpPost("Login")]
@@ -96,27 +128,15 @@ namespace RestaurantProj.Controllers
                 return BadRequest("Invalid username or password");
             }
 
-            // Generate and return an authentication token (e.g., JWT)
+            // Generate the authentication token (e.g., JWT)
             var token = GenerateToken(user.UserName);
-            return Ok(token);
+
+            // Return the token as part of the response
+            return Ok(new { Token = token });
         }
 
-        private string GenerateToken(string userName)
-        {
-            // Generate and return an authentication token (e.g., JWT)
-            // Implement your own token generation logic here
-            // This is just a placeholder example
-            var token = "Your generated token for user: " + userName;
-            return token;
-        }
 
 
 
     }
 }
-<<<<<<< HEAD
-
-
-
-=======
->>>>>>> c3fd6113d0050ff1ba87f5ae973d337ee7ac58e2
