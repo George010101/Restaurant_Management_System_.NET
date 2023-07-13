@@ -31,25 +31,28 @@ namespace RestaurantProj.Controllers
         [HttpGet("{username}")]
         public async Task<ActionResult<UserRegisterDto>> GetUser(string username)
         {
-            IdentityUser user = await _userManager.FindByNameAsync(username);
+            User user = await _userManager.FindByNameAsync(username);
 
             if (user == null)
             {
                 return NotFound();
             }
 
-            return new UserRegisterDto
+            var userDto = new UserRegisterDto
             {
                 UserName = user.UserName,
-                Email = user.Email
+                Email = user.Email,
+                Role = user.Role
             };
+
+            return userDto;
         }
 
         // POST: api/Auth/Register
         [HttpPost("Register")]
 
         public async Task<ActionResult<User>> Register(UserRegisterDto userDto)
-           {
+        {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
@@ -60,8 +63,7 @@ namespace RestaurantProj.Controllers
             {
                 UserName = userDto.UserName,
                 Email = userDto.Email,
-                Role = UserRole.Admin
-
+                Role = userDto.Role
             };
 
             var result = await _userManager.CreateAsync(user, userDto.Password);
@@ -75,42 +77,17 @@ namespace RestaurantProj.Controllers
 
             return CreatedAtAction("GetUser", new { username = user.UserName }, user);
 
-            
+
 
         }
-        private string GenerateToken(string userName)
-        {
-            var secretKey = new byte[16]; // 128 bits
-            using (var rng = RandomNumberGenerator.Create())
-            {
-                rng.GetBytes(secretKey);
-            }
-
-            var base64SecretKey = Convert.ToBase64String(secretKey);
-
-            var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(base64SecretKey));
-            var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
-            
-            var tokenOptions = new JwtSecurityToken(
-                issuer: "Admin", // Replace with your issuer
-                audience: "Staff", // Replace with your audience
-                claims: new[] { new Claim(ClaimTypes.Name, userName) },
-                expires: DateTime.UtcNow.AddDays(7), // Token expiration time
-                signingCredentials: credentials
-            );
-
-            var token = new JwtSecurityTokenHandler().WriteToken(tokenOptions);
-
-            return token;
-        }
-
-
 
 
         // POST: api/Auth/Login
         [HttpPost("Login")]
         public async Task<ActionResult<string>> Login(UserLoginDto model)
         {
+
+          
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
@@ -135,8 +112,26 @@ namespace RestaurantProj.Controllers
             return Ok(new { Token = token });
         }
 
+        private string GenerateToken(string userName)
+        {
+            var secretKey = Encoding.ASCII.GetBytes("exampleKeylsjdlkasjdlajdakldsjaslkdjalksdja"); // 128 bits
 
 
+            var descriptor = new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new[]
+                {
+                    new Claim("username", userName)
+                }),
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha512Signature),
+                Expires = DateTime.Now.AddDays(1)
+            };
+
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var token = tokenHandler.CreateToken(descriptor);
+
+            return tokenHandler.WriteToken(token);
+        }
 
     }
 }

@@ -26,7 +26,9 @@ namespace RestaurantProj.Controllers
         }
 
         // GET: api/Orders
+
         [HttpGet]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrders()
         {
             var orders = await _context.Orders
