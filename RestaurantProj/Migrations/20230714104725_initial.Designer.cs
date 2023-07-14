@@ -11,7 +11,7 @@ using RestaurantProj.Models;
 namespace RestaurantProj.Migrations
 {
     [DbContext(typeof(RestaurantContext))]
-    [Migration("20230714103002_initial")]
+    [Migration("20230714104725_initial")]
     partial class initial
     {
         /// <inheritdoc />

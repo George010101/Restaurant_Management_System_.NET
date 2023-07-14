@@ -14,7 +14,7 @@ public class OrderDetail : BaseEntity
     public decimal Price { get; set; } = 0;
 }
 
-public class OrderDetailDto
+public class OrderDetailDto 
 {
     public int Id { get; set; }
     public int ProductId { get; set; }
