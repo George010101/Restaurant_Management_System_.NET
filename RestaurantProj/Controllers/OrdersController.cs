@@ -73,28 +73,22 @@ namespace RestaurantProj.Controllers
             return Ok(order);
         }
 
-        // POST: api/Orders
         [HttpPost]
         public async Task<ActionResult<Order>> PostOrder(CreateOrderDto orderData)
         {
-            //var cuurentUser = CurrentUser
+            // var currentUser = await _userManager.GetUserAsync(HttpContext.User);
 
-            //if(!currenUser || currentUser.Role == UserRole.Admin)
-            //{
-            //    return Unauthorized();
-            //}
+            // if (currentUser == null || currentUser.Role == UserRole.Admin)
+            // {
+            //     return Unauthorized();
+            // }
 
-            var details = new List<OrderDetail>();
-
-            orderData.OrderDetails.ForEach(od =>
+            var details = orderData.OrderDetails.Select(od => new OrderDetail
             {
-                details.Add(new OrderDetail
-                {
-                    Price = od.Price,
-                    Quantity = od.Quantity,
-                    ProductId = od.ProductId,
-                });
-            });
+                Price = od.Price,
+                Quantity = od.Quantity,
+                ProductId = od.ProductId
+            }).ToList();
 
             var order = new Order
             {
@@ -109,6 +103,7 @@ namespace RestaurantProj.Controllers
 
             return CreatedAtAction(nameof(GetOrder), new { id = order.Id }, order);
         }
+
 
         // PUT: api/Orders/5
         [HttpPut("{id}")]

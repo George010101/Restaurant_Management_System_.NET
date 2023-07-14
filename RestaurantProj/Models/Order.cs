@@ -28,15 +28,18 @@ namespace RestaurantProj.Models
         public int TableId { get; set; }
         public DateTime OrderDate { get; set; }
         public OrderStatus OrderStatus { get; set; }
+        public List<OrderDetailDto> OrderDetails { get; set; } = new List<OrderDetailDto>();
     }
+
 
     public class CreateOrderDto
     {
         public int Id { get; set; }
         public int TableId { get; set; }
         public OrderStatus OrderStatus { get; set; }
-        public List<OrderDetailDto> OrderDetails { get; set; } = new();
+        public List<OrderDetailDto> OrderDetails { get; set; } = new List<OrderDetailDto>();
     }
+
 
 
 
