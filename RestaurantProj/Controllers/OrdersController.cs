@@ -13,11 +13,10 @@ namespace RestaurantProj.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class OrdersController : ControllerBase
     {
         private readonly RestaurantContext _context;
-        private readonly UserManager<User> _userManager;    
+        private readonly UserManager<User> _userManager;
 
         public OrdersController(RestaurantContext context, UserManager<User> userManager)
         {
@@ -46,6 +45,16 @@ namespace RestaurantProj.Controllers
             return Ok(orderDtos);
         }
 
+        [HttpGet("OrderDetails")]
+        public async Task<ActionResult<IEnumerable<OrderDetail>>> GetOrderDetails()
+        {
+            var orders = await _context.OrderDetails
+                .ToListAsync();
+
+
+            return Ok(orders);
+        }
+
 
         // GET: api/Orders/5
         [HttpGet("{id}")]
@@ -53,6 +62,7 @@ namespace RestaurantProj.Controllers
         {
             var order = await _context.Orders
                 .Include(o => o.OrderDetails)
+                .ThenInclude(od => od.Product)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (order == null)
@@ -65,7 +75,7 @@ namespace RestaurantProj.Controllers
 
         // POST: api/Orders
         [HttpPost]
-        public async Task<ActionResult<Order>> PostOrder(Order order)
+        public async Task<ActionResult<Order>> PostOrder(CreateOrderDto orderData)
         {
             //var cuurentUser = CurrentUser
 
@@ -73,6 +83,26 @@ namespace RestaurantProj.Controllers
             //{
             //    return Unauthorized();
             //}
+
+            var details = new List<OrderDetail>();
+
+            orderData.OrderDetails.ForEach(od =>
+            {
+                details.Add(new OrderDetail
+                {
+                    Price = od.Price,
+                    Quantity = od.Quantity,
+                    ProductId = od.ProductId,
+                });
+            });
+
+            var order = new Order
+            {
+                OrderDate = DateTime.Now,
+                OrderStatus = OrderStatus.PREPARING,
+                TableId = orderData.TableId,
+                OrderDetails = details
+            };
 
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
@@ -82,14 +112,14 @@ namespace RestaurantProj.Controllers
 
         // PUT: api/Orders/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutOrder(int id, Order order)
+        public async Task<IActionResult> PutOrder(int id, CreateOrderDto orderDto)
         {
-            if (id != order.Id)
+            if (id != orderDto.Id)
             {
                 return BadRequest();
             }
 
-            _context.Entry(order).State = EntityState.Modified;
+            _context.Entry(orderDto).State = EntityState.Modified;
 
             try
             {

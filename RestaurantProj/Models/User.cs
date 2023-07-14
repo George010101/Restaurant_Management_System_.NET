@@ -11,6 +11,6 @@ namespace RestaurantProj.Models
 
     public class User: IdentityUser
     {
-        public static UserRole Role { get; set; }
+        public  UserRole Role { get; set; }
     }
 }

@@ -9,7 +9,8 @@ namespace RestaurantProj.Models
         PREPARING = 1,
         READY = 2,
         SERVED = 3
-    }public class Order: BaseEntity
+    }
+    public class Order : BaseEntity
     {
         public DateTime OrderDate { get; set; }
         public OrderStatus OrderStatus { get; set; }  // Added OrderStatus property
@@ -21,14 +22,22 @@ namespace RestaurantProj.Models
     }
 
 
-    public class OrderDto : BaseEntity
+    public class OrderDto
     {
-        //public int OrderId { get; set;}
-        public DateTime OrderDate { get; set; }
-        public OrderStatus OrderStatus { get; set; }  // Added OrderStatus property
-        
+        public int Id { get; set; }
         public int TableId { get; set; }
+        public DateTime OrderDate { get; set; }
+        public OrderStatus OrderStatus { get; set; }
     }
+
+    public class CreateOrderDto
+    {
+        public int Id { get; set; }
+        public int TableId { get; set; }
+        public OrderStatus OrderStatus { get; set; }
+        public List<OrderDetailDto> OrderDetails { get; set; } = new();
+    }
+
 
 
 
