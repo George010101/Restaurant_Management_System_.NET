@@ -105,7 +105,6 @@ namespace RestaurantProj.Controllers
         }
 
 
-        // PUT: api/Orders/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutOrder(int id, CreateOrderDto orderDto)
         {
@@ -114,7 +113,27 @@ namespace RestaurantProj.Controllers
                 return BadRequest();
             }
 
-            _context.Entry(orderDto).State = EntityState.Modified;
+            var existingOrder = await _context.Orders
+                .Include(o => o.OrderDetails)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (existingOrder == null)
+            {
+                return NotFound();
+            }
+
+            // Update order properties
+            existingOrder.TableId = orderDto.TableId;
+            existingOrder.OrderStatus = orderDto.OrderStatus;
+
+            // Update order details
+            existingOrder.OrderDetails.Clear();
+            existingOrder.OrderDetails.AddRange(orderDto.OrderDetails.Select(od => new OrderDetail
+            {
+                ProductId = od.ProductId,
+                Quantity = od.Quantity,
+                Price = od.Price
+            }));
 
             try
             {
@@ -134,6 +153,7 @@ namespace RestaurantProj.Controllers
 
             return NoContent();
         }
+
 
         // DELETE: api/Orders/5
         [HttpDelete("{id}")]
