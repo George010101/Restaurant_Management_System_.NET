@@ -82,18 +82,39 @@ namespace RestaurantProj.Controllers
             // {
             //     return Unauthorized();
             // }
+            if (!Enum.IsDefined(typeof(OrderStatus), orderData.OrderStatus))
+            {
+                return BadRequest("Invalid order status.");
+            }
 
-            var details = orderData.OrderDetails.Select(od => new OrderDetail
+            // Check if the order status is valid
+            var details = orderData.OrderDetails.Select(od => //new OrderDetail
+            {
+               // Check if the product status is valid
+            if (!Enum.IsDefined(typeof(ProductStatus), od.ProductStatus))
+            {
+                return new OrderDetail
+                {
+                    Price = od.Price,
+                    Quantity = od.Quantity,
+                    ProductId = od.ProductId,
+                    ProductStatus = ProductStatus.PREPARING
+                };
+            }
+
+            return new OrderDetail
             {
                 Price = od.Price,
                 Quantity = od.Quantity,
-                ProductId = od.ProductId
-            }).ToList();
+                ProductId = od.ProductId,
+                ProductStatus = od.ProductStatus
+            };
+        }).ToList();
 
             var order = new Order
             {
                 OrderDate = DateTime.Now,
-                OrderStatus = OrderStatus.PREPARING,
+                OrderStatus = orderData.OrderStatus,
                 TableId = orderData.TableId,
                 OrderDetails = details
             };
@@ -122,10 +143,16 @@ namespace RestaurantProj.Controllers
                 return NotFound();
             }
 
-            // Update order properties
-            existingOrder.TableId = orderDto.TableId;
-            existingOrder.OrderStatus = orderDto.OrderStatus;
+            // Check if the new order status is valid
+            if (!Enum.IsDefined(typeof(OrderStatus), orderDto.OrderStatus))
+            {
+                return BadRequest("Invalid order status.");
+            }
 
+            // Update order properties
+            existingOrder.TableId = orderDto.TableId; 
+            existingOrder.OrderStatus = orderDto.OrderStatus;
+           
             var existingDetails = existingOrder.OrderDetails;
             // Update order details
             existingOrder.OrderDetails.Clear();
@@ -137,8 +164,29 @@ namespace RestaurantProj.Controllers
                 {
                     odExist.Price = od.Price;
                     odExist.Quantity = od.Quantity;
-
+                    
                     return odExist;
+                }
+                //-------
+
+                //var orderDetailsDto = existingDetails.GetRange(ProductStatus, 4);
+                //// Check if the new order status is valid
+                //if (!Enum.IsDefined(typeof(ProductStatus), ProductStatus))
+                //{
+                //    return BadRequest("Invalid order status.");
+                //}
+
+                // Check if the product status is valid. if not valid, sets it to default.
+                if (!Enum.IsDefined(typeof(ProductStatus), od.ProductStatus))
+                {
+                    return new OrderDetail
+                    {
+                        Id = 0,
+                        ProductId = od.ProductId,
+                        Quantity = od.Quantity,
+                        Price = od.Price,
+                        ProductStatus = ProductStatus.PREPARING
+                    };
                 }
 
                 return new OrderDetail
@@ -146,7 +194,8 @@ namespace RestaurantProj.Controllers
                     Id = 0,
                     ProductId = od.ProductId,
                     Quantity = od.Quantity,
-                    Price = od.Price
+                    Price = od.Price,
+                    ProductStatus = od.ProductStatus
                 };
 
             }));
