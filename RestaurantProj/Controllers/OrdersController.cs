@@ -106,7 +106,7 @@ namespace RestaurantProj.Controllers
 
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutOrder(int id, CreateOrderDto orderDto)
+        public async Task<IActionResult> PutOrder(int id, [FromBody] CreateOrderDto orderDto)
         {
             if (id != orderDto.Id)
             {
@@ -126,14 +126,32 @@ namespace RestaurantProj.Controllers
             existingOrder.TableId = orderDto.TableId;
             existingOrder.OrderStatus = orderDto.OrderStatus;
 
+            var existingDetails = existingOrder.OrderDetails;
             // Update order details
             existingOrder.OrderDetails.Clear();
-            existingOrder.OrderDetails.AddRange(orderDto.OrderDetails.Select(od => new OrderDetail
+            existingOrder.OrderDetails.AddRange(orderDto.OrderDetails.Select(od =>
             {
-                ProductId = od.ProductId,
-                Quantity = od.Quantity,
-                Price = od.Price
+                var odExist = existingDetails.Find(x => x.Id == od.Id);
+
+                if (odExist != null)
+                {
+                    odExist.Price = od.Price;
+                    odExist.Quantity = od.Quantity;
+
+                    return odExist;
+                }
+
+                return new OrderDetail
+                {
+                    Id = 0,
+                    ProductId = od.ProductId,
+                    Quantity = od.Quantity,
+                    Price = od.Price
+                };
+
             }));
+
+            _context.Orders.Update(existingOrder);
 
             try
             {

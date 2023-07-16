@@ -8,7 +8,8 @@ namespace RestaurantProj.Models
     {
         PREPARING = 1,
         READY = 2,
-        SERVED = 3
+        SERVED = 3,
+        Cancelled = 4,
     }
     public class Order : BaseEntity
     {
