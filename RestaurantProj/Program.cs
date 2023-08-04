@@ -22,7 +22,7 @@ builder.Services.AddDbContext<RestaurantContext>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "ApiPlayground", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Restaurant Management System", Version = "v1" });
     c.AddSecurityDefinition(
         "token",
         new OpenApiSecurityScheme
@@ -52,7 +52,12 @@ builder.Services.AddSwaggerGen(c =>
     );
 }
 );
-
+builder.Services.AddCors(options => options.AddPolicy(name: "ProductGroup",
+    policy =>
+    {
+        policy.WithOrigins("http://localhost:4200").AllowAnyMethod().AllowAnyHeader();
+    }
+    ));
 
 builder.Services.AddIdentityCore<User>(options =>
 {
@@ -101,6 +106,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseCors("ProductGroup");
 
 app.UseHttpsRedirection();
 

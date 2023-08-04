@@ -12,7 +12,7 @@ namespace RestaurantProj.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    //[Authorize]
     public class ProductGroupsController : ControllerBase
     {
         private readonly RestaurantContext _context;

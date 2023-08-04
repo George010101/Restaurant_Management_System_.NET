@@ -90,7 +90,7 @@ namespace RestaurantProj.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("OrderStatus")
+                    b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("TableId")
@@ -180,6 +180,9 @@ namespace RestaurantProj.Migrations
                     b.Property<string>("Floor")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("ReserveStatus")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Seats")
                         .IsRequired()

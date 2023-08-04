@@ -23,7 +23,7 @@ namespace RestaurantProj.Controllers
             _context = context;
             _userManager = userManager;
         }
-
+        
         // GET: api/Orders
 
         [HttpGet]
@@ -38,7 +38,7 @@ namespace RestaurantProj.Controllers
             {
                 Id = order.Id,
                 OrderDate = order.OrderDate,
-                OrderStatus = order.OrderStatus,
+                Status = order.Status,
                 TableId = order.TableId
             }).ToList();
 
@@ -73,6 +73,31 @@ namespace RestaurantProj.Controllers
             return Ok(order);
         }
 
+        [HttpGet("table/{tableId}")]
+        public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrdersByTableId(int tableId)
+        {
+            var orders = await _context.Orders
+                .Where(o => o.TableId == tableId) // Filter by the given tableId
+                .Include(o => o.OrderDetails)
+                .ToListAsync();
+
+            if (orders.Count == 0)
+            {
+                return NotFound($"No orders found for TableId: {tableId}");
+            }
+
+            // Map the Order entities to OrderDto objects
+            var orderDtos = orders.Select(order => new OrderDto
+            {
+                Id = order.Id,
+                OrderDate = order.OrderDate,
+                Status = order.Status,
+                TableId = order.TableId
+            }).ToList();
+
+            return Ok(orderDtos);
+        }
+
         [HttpPost]
         public async Task<ActionResult<Order>> PostOrder(CreateOrderDto orderData)
         {
@@ -82,23 +107,23 @@ namespace RestaurantProj.Controllers
             // {
             //     return Unauthorized();
             // }
-            if (!Enum.IsDefined(typeof(OrderStatus), orderData.OrderStatus))
+            if (!Enum.IsDefined(typeof(Status), orderData.Status))
             {
-                return BadRequest("Invalid order status.");
+                return BadRequest("Invalid status.");
             }
 
             // Check if the order status is valid
             var details = orderData.OrderDetails.Select(od => //new OrderDetail
             {
                // Check if the product status is valid
-            if (!Enum.IsDefined(typeof(ProductStatus), od.ProductStatus))
+            if (!Enum.IsDefined(typeof(Status), od.ProductStatus))
             {
                 return new OrderDetail
                 {
                     Price = od.Price,
                     Quantity = od.Quantity,
                     ProductId = od.ProductId,
-                    ProductStatus = ProductStatus.PREPARING
+                    ProductStatus = Status.PREPARING
                 };
             }
 
@@ -114,9 +139,10 @@ namespace RestaurantProj.Controllers
             var order = new Order
             {
                 OrderDate = DateTime.Now,
-                OrderStatus = orderData.OrderStatus,
+                Status = orderData.Status,
                 TableId = orderData.TableId,
                 OrderDetails = details
+                
             };
 
             _context.Orders.Add(order);
@@ -144,14 +170,14 @@ namespace RestaurantProj.Controllers
             }
 
             // Check if the new order status is valid
-            if (!Enum.IsDefined(typeof(OrderStatus), orderDto.OrderStatus))
+            if (!Enum.IsDefined(typeof(Status), orderDto.Status))
             {
                 return BadRequest("Invalid order status.");
             }
 
             // Update order properties
             existingOrder.TableId = orderDto.TableId; 
-            existingOrder.OrderStatus = orderDto.OrderStatus;
+            existingOrder.Status = orderDto.Status;
            
             var existingDetails = existingOrder.OrderDetails;
             // Update order details
@@ -177,7 +203,7 @@ namespace RestaurantProj.Controllers
                 //}
 
                 // Check if the product status is valid. if not valid, sets it to default.
-                if (!Enum.IsDefined(typeof(ProductStatus), od.ProductStatus))
+                if (!Enum.IsDefined(typeof(Status), od.ProductStatus))
                 {
                     return new OrderDetail
                     {
@@ -185,7 +211,7 @@ namespace RestaurantProj.Controllers
                         ProductId = od.ProductId,
                         Quantity = od.Quantity,
                         Price = od.Price,
-                        ProductStatus = ProductStatus.PREPARING
+                        ProductStatus = Status.PREPARING
                     };
                 }
 

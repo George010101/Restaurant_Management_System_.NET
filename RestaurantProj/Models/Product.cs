@@ -9,7 +9,7 @@ public class Product : BaseEntity
 
     [ForeignKey("ProductGroup")]
     public int ProductGroupId { get; set; }
-
+    
     //public ProductGroup? ProductGroup { get; set; }
 
 }

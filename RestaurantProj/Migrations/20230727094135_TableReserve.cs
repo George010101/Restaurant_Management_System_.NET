@@ -5,18 +5,25 @@
 namespace RestaurantProj.Migrations
 {
     /// <inheritdoc />
-    public partial class test : Migration
+    public partial class TableReserve : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-
+            migrationBuilder.AddColumn<int>(
+                name: "Reserved",
+                table: "Tables",
+                type: "INTEGER",
+                nullable: false,
+                defaultValue: 0);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-
+            migrationBuilder.DropColumn(
+                name: "Reserved",
+                table: "Tables");
         }
     }
 }
