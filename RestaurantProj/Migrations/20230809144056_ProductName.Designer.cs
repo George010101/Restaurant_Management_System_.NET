@@ -11,8 +11,8 @@ using RestaurantProj.Models;
 namespace RestaurantProj.Migrations
 {
     [DbContext(typeof(RestaurantContext))]
-    [Migration("20230720130853_Initial")]
-    partial class Initial
+    [Migration("20230809144056_ProductName")]
+    partial class ProductName
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -121,6 +121,9 @@ namespace RestaurantProj.Migrations
                     b.Property<int>("ProductId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ProductName")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("ProductStatus")
                         .HasColumnType("INTEGER");
 
@@ -183,6 +186,9 @@ namespace RestaurantProj.Migrations
                     b.Property<string>("Floor")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("ReserveStatus")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Seats")
                         .IsRequired()

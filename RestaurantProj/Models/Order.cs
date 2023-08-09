@@ -17,7 +17,6 @@ namespace RestaurantProj.Models
         public Status Status { get; set; }  // Added Status property
         public List<OrderDetail> OrderDetails { get; set; } = new();
         //test
-        [ForeignKey("Table")]
         public int TableId { get; set; }
         public Table? Table { get; set; }
     }

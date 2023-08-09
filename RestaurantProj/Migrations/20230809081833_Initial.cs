@@ -57,7 +57,8 @@ namespace RestaurantProj.Migrations
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     Floor = table.Column<string>(type: "TEXT", nullable: false),
-                    Seats = table.Column<string>(type: "TEXT", nullable: false)
+                    Seats = table.Column<string>(type: "TEXT", nullable: false),
+                    ReserveStatus = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -176,6 +177,7 @@ namespace RestaurantProj.Migrations
                     ProductId = table.Column<int>(type: "INTEGER", nullable: false),
                     ProductStatus = table.Column<int>(type: "INTEGER", nullable: false),
                     Quantity = table.Column<int>(type: "INTEGER", nullable: false),
+                    ProductName = table.Column<string>(type: "TEXT", nullable: false),
                     Price = table.Column<decimal>(type: "TEXT", nullable: false),
                     OrderId = table.Column<int>(type: "INTEGER", nullable: true)
                 },

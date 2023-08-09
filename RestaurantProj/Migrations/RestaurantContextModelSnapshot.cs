@@ -118,6 +118,9 @@ namespace RestaurantProj.Migrations
                     b.Property<int>("ProductId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ProductName")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("ProductStatus")
                         .HasColumnType("INTEGER");
 

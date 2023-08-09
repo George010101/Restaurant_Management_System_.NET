@@ -73,6 +73,7 @@ namespace RestaurantProj.Controllers
             return Ok(order);
         }
 
+        
         [HttpGet("table/{tableId}")]
         public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrdersByTableId(int tableId)
         {
@@ -258,6 +259,21 @@ namespace RestaurantProj.Controllers
                 return NotFound();
             }
 
+            // Check if the order has any associated order items
+            var orderItems = await _context.OrderDetails.Where(o => o.Id == order.Id).ToListAsync();
+            if (orderItems.Any())
+            {
+                // Delete the order items first
+                foreach (var orderItem in orderItems)
+                {
+                    _context.OrderDetails.Remove(orderItem);
+                }
+
+                // Save the changes to the order items
+                await _context.SaveChangesAsync();
+            }
+
+            // Then delete the order
             _context.Orders.Remove(order);
             await _context.SaveChangesAsync();
 

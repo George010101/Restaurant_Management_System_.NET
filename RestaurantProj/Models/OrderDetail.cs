@@ -1,4 +1,6 @@
-﻿namespace RestaurantProj.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace RestaurantProj.Models;
 
 //public enum ProductStatus
 //{
@@ -19,6 +21,8 @@ public class OrderDetail : BaseEntity
     //public Order Order { get; set; } = new Order();
     //public Product? Product { get; set; }
     public int Quantity { get; set; }
+
+    public string? ProductName { get; set; }
 
     public decimal Price { get; set; } = 0;
 }
