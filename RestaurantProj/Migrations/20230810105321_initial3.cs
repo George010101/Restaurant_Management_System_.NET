@@ -5,7 +5,7 @@
 namespace RestaurantProj.Migrations
 {
     /// <inheritdoc />
-    public partial class Orders : Migration
+    public partial class initial3 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

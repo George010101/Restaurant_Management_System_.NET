@@ -11,8 +11,8 @@ using RestaurantProj.Models;
 namespace RestaurantProj.Migrations
 {
     [DbContext(typeof(RestaurantContext))]
-    [Migration("20230809153047_rfr")]
-    partial class rfr
+    [Migration("20230810105106_initial2")]
+    partial class initial2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -112,7 +112,7 @@ namespace RestaurantProj.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("OrderId")
+                    b.Property<int>("OrderId")
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("Price")
@@ -120,9 +120,6 @@ namespace RestaurantProj.Migrations
 
                     b.Property<int>("ProductId")
                         .HasColumnType("INTEGER");
-
-                    b.Property<string>("ProductName")
-                        .HasColumnType("TEXT");
 
                     b.Property<int>("ProductStatus")
                         .HasColumnType("INTEGER");
@@ -306,15 +303,19 @@ namespace RestaurantProj.Migrations
 
             modelBuilder.Entity("RestaurantProj.Models.OrderDetail", b =>
                 {
-                    b.HasOne("RestaurantProj.Models.Order", null)
+                    b.HasOne("RestaurantProj.Models.Order", "Order")
                         .WithMany("OrderDetails")
-                        .HasForeignKey("OrderId");
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("RestaurantProj.Models.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Order");
 
                     b.Navigation("Product");
                 });

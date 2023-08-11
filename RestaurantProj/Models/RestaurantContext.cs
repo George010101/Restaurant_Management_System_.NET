@@ -31,7 +31,7 @@ public class RestaurantContext : IdentityUserContext<User>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        // ...
+        //modelBuilder.Entity<Order>().HasMany(x => x.OrderDetails).WithOne(x => x.Order).HasForeignKey(x => x.OrderId);
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder Options) //File Based Sqlite Database.

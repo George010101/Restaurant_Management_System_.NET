@@ -1,5 +1,6 @@
 
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -30,6 +31,7 @@ namespace RestaurantProj.Controllers
         public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrders()
         {
             var orders = await _context.Orders
+                .Where(o => o.Status != Status.CANCELLED)
                 .Include(o => o.OrderDetails)
                 .ToListAsync();
 
@@ -61,6 +63,7 @@ namespace RestaurantProj.Controllers
         public async Task<ActionResult<Order>> GetOrder(int id)
         {
             var order = await _context.Orders
+                .Where(o => o.Status != Status.CANCELLED)
                 .Include(o => o.OrderDetails)
                 .ThenInclude(od => od.Product)
                 .FirstOrDefaultAsync(o => o.Id == id);
@@ -75,28 +78,21 @@ namespace RestaurantProj.Controllers
 
         
         [HttpGet("table/{tableId}")]
-        public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrdersByTableId(int tableId)
+        public async Task<ActionResult<Order>> GetOrderByTableId(int tableId)
         {
-            var orders = await _context.Orders
+            var order = await _context.Orders
+                .Where(o => o.Status != Status.CANCELLED)
                 .Where(o => o.TableId == tableId) // Filter by the given tableId
                 .Include(o => o.OrderDetails)
-                .ToListAsync();
+                .FirstOrDefaultAsync();
 
-            if (orders.Count == 0)
+            if (order is null)
             {
                 return NotFound($"No orders found for TableId: {tableId}");
             }
 
-            // Map the Order entities to OrderDto objects
-            var orderDtos = orders.Select(order => new OrderDto
-            {
-                Id = order.Id,
-                OrderDate = order.OrderDate,
-                Status = order.Status,
-                TableId = order.TableId
-            }).ToList();
 
-            return Ok(orderDtos);
+            return Ok(order);
         }
 
         [HttpPost]
@@ -253,28 +249,19 @@ namespace RestaurantProj.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteOrder(int id)
         {
+            if (_context.Orders == null)
+            {
+                return NotFound();
+            }
+
             var order = await _context.Orders.FindAsync(id);
             if (order == null)
             {
                 return NotFound();
             }
-
-            // Check if the order has any associated order items
-            var orderItems = await _context.OrderDetails.Where(o => o.Id == order.Id).ToListAsync();
-            if (orderItems.Any())
-            {
-                // Delete the order items first
-                foreach (var orderItem in orderItems)
-                {
-                    _context.OrderDetails.Remove(orderItem);
-                }
-
-                // Save the changes to the order items
-                await _context.SaveChangesAsync();
-            }
-
-            // Then delete the order
+            
             _context.Orders.Remove(order);
+
             await _context.SaveChangesAsync();
 
             return NoContent();

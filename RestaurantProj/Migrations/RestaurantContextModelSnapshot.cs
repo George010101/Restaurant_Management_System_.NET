@@ -109,7 +109,7 @@ namespace RestaurantProj.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("OrderId")
+                    b.Property<int>("OrderId")
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("Price")
@@ -181,6 +181,10 @@ namespace RestaurantProj.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Floor")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -305,7 +309,9 @@ namespace RestaurantProj.Migrations
                 {
                     b.HasOne("RestaurantProj.Models.Order", null)
                         .WithMany("OrderDetails")
-                        .HasForeignKey("OrderId");
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("RestaurantProj.Models.Product", "Product")
                         .WithMany()

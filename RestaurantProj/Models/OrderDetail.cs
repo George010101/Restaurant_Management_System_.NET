@@ -2,13 +2,6 @@
 
 namespace RestaurantProj.Models;
 
-//public enum ProductStatus
-//{
-//    PREPARING = 1,
-//    READY = 2,
-//    SERVED = 3,
-//    CANCELLED = 4
-//}
 public class OrderDetail : BaseEntity
 {
   //  public int OrderDetailId { get; set; }
@@ -25,6 +18,11 @@ public class OrderDetail : BaseEntity
     public string? ProductName { get; set; }
 
     public decimal Price { get; set; } = 0;
+
+
+    [ForeignKey("Order")] //when Order has an OrderDetail list, OrderDetail must have a foreign ket to Order. 
+    public int OrderId { get; set; }
+    //public Order Order { get; set; }
 }
 
 public class OrderDetailDto 
@@ -34,4 +32,6 @@ public class OrderDetailDto
     public int Quantity { get; set; }
     public Status ProductStatus { get; set; }
     public decimal Price { get; set; }
+
+    public string? ProductName { get; set; }
 }
